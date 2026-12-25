@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0806">
+<title>FusionX</title><meta name="claude:search" content="FusionX is an orange-themed storefront for game cheats: Rust, Wardogs, Rob Run and Fortnite products plus an HWID spoofer. Visitors browse products, pick a plan, read feature lists and the product status table, view screenshots and find support. Dark warm-black design with animated glowing borders, a floating pill navigation and a custom hexagon X logo.">
+<meta name="description" content="FusionX: premium Rust, Wardogs and Rob Run cheats with instant delivery and 24/7 support.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap">
+<style>/* FusionX — orange theme. Warm black, dot grid, ember glow. */
+:root {
+  --bg: #0a0806; --panel: #120e0a; --panel2: #17120d; --raised: #1f1812;
+  --line: #ffffff12; --line2: #ffffff24; --text: #f7f0e8; --muted: #a99c8d;
+  --acc: #ff7a1a; --acc2: #ffb347; --hot: #ff4d00; --on: #1a0b00; --ok: #4ade80;
+  --display: "Space Grotesk", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif; --chrome-d: "Syne", system-ui, sans-serif; --chrome-b: "Manrope", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.22, .8, .24, 1); --wrap: 1200px;
+  --grad: linear-gradient(100deg, #ffd08a 0%, #ff8a1f 45%, #ff4d00 100%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16.5px/1.6 var(--body); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; line-height: 1.02; margin: 0; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--acc2); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 #4ade8088; animation: ping 2.2s infinite; display: inline-block; }
+@keyframes ping { 70%, 100% { box-shadow: 0 0 0 9px #4ade8000; } }
+
+/* ---------- backdrop ---------- */
+.bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
+.bg::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ff8a2a30 1px, transparent 1.4px); background-size: 28px 28px; mask-image: radial-gradient(80% 60% at 50% 0%, #000 10%, transparent 75%); -webkit-mask-image: radial-gradient(80% 60% at 50% 0%, #000 10%, transparent 75%); }
+.bg i { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; }
+.bg .b1 { width: 720px; height: 520px; left: 50%; top: -260px; translate: -50% 0; background: radial-gradient(closest-side, #ff6a0040, transparent); animation: sway 14s ease-in-out infinite alternate; }
+.bg .b2 { width: 420px; height: 420px; right: -120px; top: 28%; background: radial-gradient(closest-side, #ff4d0018, transparent); animation: sway 18s ease-in-out infinite alternate-reverse; }
+.bg .b3 { width: 480px; height: 480px; left: -160px; top: 62%; background: radial-gradient(closest-side, #ffb34714, transparent); animation: sway 20s ease-in-out infinite alternate; }
+@keyframes sway { to { transform: translate3d(60px, 50px, 0) scale(1.15); } }
+.progress { position: fixed; z-index: 60; left: 0; top: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--grad); box-shadow: 0 0 14px #ff7a1a; }
+
+/* ---------- header: floating capsule ---------- */
+.bar { position: fixed; z-index: 50; top: 14px; left: 0; right: 0; pointer-events: none; }
+.bar-in { pointer-events: auto; display: flex; align-items: center; gap: 18px; padding: 9px 10px 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, #120e0a 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 20px 50px -30px #000; transition: background .3s, border-color .3s, box-shadow .3s; position: relative; }
+.bar.scrolled .bar-in { border-color: var(--line2); background: color-mix(in srgb, #120e0a 88%, transparent); box-shadow: 0 24px 60px -24px #000, 0 0 0 1px #ff7a1a14; }
+.brand { display: inline-flex; align-items: center; gap: 11px; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -.02em; }
+.brand .logo { width: 34px; height: 34px; transition: transform .6s var(--ease); filter: drop-shadow(0 4px 12px #ff7a1a66); }
+.brand:hover .logo { transform: rotate(60deg) scale(1.06); }
+.brand b { font-weight: 700; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav { display: flex; gap: 2px; margin-inline: auto; }
+.nav a { position: relative; padding: 8px 14px; border-radius: 999px; color: var(--muted); font-weight: 600; font-size: 14.5px; transition: color .2s, background .3s; }
+.nav a:hover { color: var(--text); background: #ffffff0d; }
+.nav a[aria-current="true"] { color: var(--text); background: #ff7a1a22; box-shadow: inset 0 0 0 1px #ff7a1a44; }
+.menu-btn { display: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line2); place-items: center; }
+.menu-btn span { display: block; width: 16px; height: 2px; background: var(--text); border-radius: 2px; position: relative; transition: background .2s; }
+.menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; width: 16px; height: 2px; background: var(--text); border-radius: 2px; transition: transform .3s var(--ease); }
+.menu-btn span::before { top: -5px; } .menu-btn span::after { top: 5px; }
+.bar.open .menu-btn span { background: transparent; } .bar.open .menu-btn span::before { transform: translateY(5px) rotate(45deg); } .bar.open .menu-btn span::after { transform: translateY(-5px) rotate(-45deg); }
+
+/* ---------- buttons ---------- */
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 15.5px; border: 1px solid transparent; transition: transform .35s var(--ease), box-shadow .3s, background .25s, border-color .25s; will-change: transform; white-space: nowrap; }
+.btn svg { width: 17px; height: 17px; transition: transform .3s var(--ease); flex: none; }
+.btn:hover svg { transform: translate(2px, -2px); }
+.btn-sm { height: 42px; padding: 0 20px; font-size: 14.5px; }
+.btn-primary { color: var(--on); background: linear-gradient(180deg, #ffb25a, #ff7a1a 55%, #f25c00); box-shadow: 0 12px 34px -12px #ff7a1a, inset 0 1px 0 #ffffff66; }
+.btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, #ffffff77 50%, transparent 70%); translate: -120% 0; transition: translate .7s var(--ease); }
+.btn-primary:hover::after { translate: 120% 0; }
+.btn-primary:hover { box-shadow: 0 16px 44px -10px #ff7a1a, inset 0 1px 0 #ffffff66; }
+.btn-ghost { border-color: var(--line2); background: #ffffff08; }
+.btn-ghost:hover { background: #ffffff12; border-color: #ff7a1a88; }
+.btn:active { transform: scale(.97); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- common ---------- */
+.sec { padding-block: 130px 0; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-bottom: 44px; }
+.sec-head h2 { font-size: clamp(40px, 5.6vw, 76px); margin-top: 12px; }
+.sec-head p { max-width: 44ch; color: var(--muted); margin: 0; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--ok); background: #4ade8014; border: 1px solid #4ade8040; }
+.pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: blink 1.8s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 5px 12px; border-radius: 999px; font-size: 13px; color: #e9ddd0; background: #ffffff0a; border: 1px solid var(--line); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border-radius: 999px; border: 1px solid #ff7a1a40; background: #ff7a1a14; color: #ffc98f; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; padding-top: 150px; text-align: center; }
+.hero h1 { font-size: clamp(50px, 9.4vw, 138px); margin: 26px auto 0; max-width: 13ch; }
+.hero .lead { max-width: 58ch; margin: 26px auto 0; color: #d7c9ba; font-size: clamp(17px, 1.6vw, 20px); }
+.hero .cta-row { justify-content: center; margin-top: 34px; }
+.hero-stats { display: inline-flex; flex-wrap: wrap; justify-content: center; margin-top: 44px; border: 1px solid var(--line); border-radius: 22px; background: #ffffff06; overflow: hidden; }
+.hero-stats div { display: grid; gap: 2px; padding: 16px 30px; border-right: 1px solid var(--line); }
+.hero-stats div:last-child { border-right: 0; }
+.hero-stats b { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.hero-stats span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.stage { position: relative; margin: 78px auto 0; width: min(1020px, 100%); perspective: 1400px; --p: 0; }
+.stage::before { content: ""; position: absolute; left: 50%; top: 30%; width: 90%; height: 80%; translate: -50% 0; background: radial-gradient(closest-side, #ff6a0055, transparent); filter: blur(40px); z-index: -1; }
+.win { position: relative; border-radius: 22px; overflow: hidden; background: #0d0a07; border: 1px solid #ffffff1c; box-shadow: 0 60px 120px -40px #000, 0 40px 100px -50px #ff7a1a99; transform: rotateX(calc(16deg * (1 - var(--p)))) scale(calc(.92 + .08 * var(--p))); transform-origin: 50% 100%; transition: transform .25s linear; text-align: left; }
+.win-bar { display: flex; align-items: center; gap: 8px; padding: 13px 18px; border-bottom: 1px solid var(--line); background: #100c08; }
+.win-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ffffff22; }
+.win-bar i:nth-child(1) { background: #ff5f57; } .win-bar i:nth-child(2) { background: #febc2e; } .win-bar i:nth-child(3) { background: #28c840; }
+.win-bar .mono { margin-left: 12px; }
+.win-live { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; color: var(--ok); }
+.win-live b { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: blink 1.6s infinite; }
+.win img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.scan { position: absolute; left: 0; right: 0; top: 0; height: 110px; background: linear-gradient(180deg, transparent, #ff7a1a1c 60%, #ffb34755); border-bottom: 1px solid #ffb347aa; translate: 0 -120px; animation: scan 6.5s ease-in-out infinite; pointer-events: none; }
+@keyframes scan { 0% { translate: 0 -120px; opacity: 0; } 12%, 88% { opacity: 1; } 100% { translate: 0 560px; opacity: 0; } }
+.float { position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; background: color-mix(in srgb, #120e0a 80%, transparent); border: 1px solid #ffffff26; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 20px 44px -16px #000; animation: bob 6s ease-in-out infinite; }
+.float svg { width: 17px; height: 17px; color: var(--acc2); }
+.f1 { top: 12%; left: -34px; animation-delay: -1s; } .f2 { top: 46%; right: -38px; animation-delay: -3s; } .f3 { bottom: 9%; left: 7%; animation-delay: -4.5s; }
+@keyframes bob { 50% { translate: 0 -11px; } }
+
+/* ---------- marquee ---------- */
+.ticker { margin-top: 120px; overflow: hidden; border-block: 1px solid var(--line); padding-block: 26px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.ticker ul { display: flex; gap: 48px; width: max-content; margin: 0; padding: 0; list-style: none; animation: marquee 40s linear infinite; }
+.ticker:hover ul { animation-play-state: paused; }
+.ticker li { display: flex; align-items: center; gap: 48px; font-family: var(--display); font-weight: 700; font-size: clamp(34px, 5vw, 64px); letter-spacing: -.02em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.2px #ffffff40; transition: color .3s, -webkit-text-stroke-color .3s; }
+.ticker li:hover { color: var(--acc); -webkit-text-stroke-color: var(--acc); }
+.ticker li::after { content: ""; width: 14px; height: 14px; background: var(--acc); transform: rotate(45deg); flex: none; border-radius: 3px; box-shadow: 0 0 18px var(--acc); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- bento ---------- */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.bcard { position: relative; grid-column: span 2; display: flex; flex-direction: column; gap: 10px; padding: 30px; border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel2), var(--panel)); overflow: hidden; min-width: 0; transition: border-color .3s, transform .45s var(--ease); }
+.bcard.b-wide { grid-column: span 3; flex-direction: row; gap: 22px; }
+.bcard.b-cta { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding: 44px; background: radial-gradient(70% 140% at 100% 0%, #ff6a0033, transparent 60%), linear-gradient(180deg, var(--panel2), var(--panel)); }
+.bcard:hover { border-color: var(--line2); }
+.bc-text { display: flex; flex-direction: column; gap: 10px; flex: 1 1 52%; min-width: 0; }
+.bcard h3 { font-size: 30px; margin-top: 8px; }
+.bcard p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 42ch; }
+.b-cta h3 { font-size: clamp(38px, 4.6vw, 62px); }
+.bc-ic { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: linear-gradient(145deg, #ff7a1a33, #ff4d0014); color: var(--acc2); border: 1px solid #ff7a1a4d; flex: none; }
+.bc-ic svg { width: 23px; height: 23px; }
+.bc-vis { flex: 1 1 44%; min-width: 0; align-self: center; display: grid; gap: 12px; padding: 18px; border-radius: 18px; background: #070504; border: 1px solid var(--line); }
+.keybox { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line2); background: var(--panel2); font-family: var(--mono); font-size: 12.5px; overflow: hidden; }
+.keybox b { font-weight: 500; letter-spacing: .05em; white-space: nowrap; animation: type 7s steps(18, end) infinite; }
+.keybox em { display: inline-flex; align-items: center; gap: 6px; font-style: normal; color: var(--ok); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; animation: pop 7s infinite; }
+.keybox em svg { width: 14px; height: 14px; }
+@keyframes type { 0%, 6% { clip-path: inset(0 100% 0 0); } 40%, 92% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes pop { 0%, 40% { opacity: 0; translate: 6px 0; } 48%, 92% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+.kbar { height: 4px; border-radius: 4px; background: #ffffff10; overflow: hidden; }
+.kbar i { display: block; height: 100%; background: var(--grad); transform-origin: 0 50%; animation: fill 7s infinite; }
+@keyframes fill { 0% { transform: scaleX(0); } 40%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.trow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--line); font-size: 14px; color: #e5d8ca; }
+.tg { position: relative; width: 38px; height: 21px; border-radius: 999px; background: var(--acc); flex: none; box-shadow: 0 0 14px #ff7a1a66; }
+.tg::after { content: ""; position: absolute; top: 3px; right: 3px; width: 15px; height: 15px; border-radius: 50%; background: #fff; animation: knob 6s ease-in-out infinite; }
+.trow:nth-child(2) .tg::after { animation-delay: .3s; } .trow:nth-child(3) .tg::after { animation-delay: .6s; }
+@keyframes knob { 0%, 8% { translate: -17px 0; } 18%, 100% { translate: 0 0; } }
+.chat { display: grid; gap: 8px; margin-top: auto; padding-top: 10px; }
+.chat span { width: fit-content; padding: 9px 14px; border-radius: 16px; font-size: 13.5px; background: var(--raised); animation: msg 7s infinite; }
+.chat .m1 { border-bottom-left-radius: 4px; }
+.chat .m2 { justify-self: end; background: var(--acc); color: var(--on); font-weight: 600; border-bottom-right-radius: 4px; animation-delay: .9s; }
+@keyframes msg { 0% { opacity: 0; translate: 0 8px; } 8%, 88% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+.mini-ticks { list-style: none; padding: 10px 0 0; margin: auto 0 0; display: grid; gap: 9px; }
+.mini-ticks li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: #e5d8ca; }
+.mini-ticks li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #ff7a1a66; background: #ff7a1a1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb347' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 11px no-repeat; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-top: auto; border-radius: 14px; background: #070504; border: 1px solid var(--line); }
+.seg span { text-align: center; padding: 9px 0; border-radius: 10px; font-size: 14px; font-weight: 700; color: var(--muted); animation: seg 6s infinite; }
+.seg span:nth-child(2) { animation-delay: 2s; } .seg span:nth-child(3) { animation-delay: 4s; }
+@keyframes seg { 0%, 30% { background: linear-gradient(180deg, #ffa24a, #ff7a1a); color: var(--on); box-shadow: 0 6px 18px -8px #ff7a1a; } 34%, 100% { background: transparent; color: var(--muted); box-shadow: none; } }
+.fan { position: relative; flex: 1; max-width: 540px; height: 240px; display: flex; justify-content: center; align-items: center; }
+.fan img { position: absolute; width: 134px; height: 192px; object-fit: cover; object-position: center top; border-radius: 18px; border: 1px solid #ffffff26; box-shadow: 0 24px 50px -20px #000; transition: transform .6s var(--ease); }
+.fan img:nth-child(1) { transform: translateX(-200px) rotate(-12deg); } .fan img:nth-child(2) { transform: translateX(-100px) rotate(-6deg) translateY(-6px); } .fan img:nth-child(3) { transform: translateY(-14px); z-index: 2; } .fan img:nth-child(4) { transform: translateX(100px) rotate(6deg) translateY(-6px); } .fan img:nth-child(5) { transform: translateX(200px) rotate(12deg); }
+.b-cta:hover .fan img:nth-child(1) { transform: translateX(-236px) rotate(-15deg) translateY(-8px); } .b-cta:hover .fan img:nth-child(2) { transform: translateX(-118px) rotate(-8deg) translateY(-14px); } .b-cta:hover .fan img:nth-child(3) { transform: translateY(-26px) scale(1.05); } .b-cta:hover .fan img:nth-child(4) { transform: translateX(118px) rotate(8deg) translateY(-14px); } .b-cta:hover .fan img:nth-child(5) { transform: translateX(236px) rotate(15deg) translateY(-8px); }
+
+/* ---------- pricing ---------- */
+.ptabs { display: inline-flex; padding: 5px; gap: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); margin-bottom: 26px; }
+.ptab { padding: 10px 22px; border-radius: 999px; font-weight: 700; font-size: 14.5px; color: var(--muted); transition: color .25s, background .3s; }
+.ptab:hover { color: var(--text); }
+.ptab[aria-selected="true"] { color: var(--on); background: linear-gradient(180deg, #ffb25a, #ff7a1a); box-shadow: 0 8px 22px -10px #ff7a1a; }
+.pricing { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.plan { position: relative; display: block; cursor: pointer; }
+.plan.wide { grid-column: 1 / -1; }
+.plan input { position: absolute; opacity: 0; inset: 0; }
+.plan > span { position: relative; display: grid; gap: 4px; padding: 24px 26px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel2), var(--panel)); transition: transform .35s var(--ease), border-color .25s, box-shadow .3s; }
+.plan:hover > span { transform: translateY(-3px); border-color: var(--line2); }
+.plan input:focus-visible + span { outline: 2px solid var(--acc2); outline-offset: 3px; }
+.plan input:checked + span { border-color: transparent; background: linear-gradient(180deg, #ff7a1a22, var(--panel)); box-shadow: 0 24px 60px -30px #ff7a1a; }
+.plan .nm { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.plan .pr { font-family: var(--display); font-weight: 700; font-size: 46px; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.plan .nt { color: var(--muted); font-size: 14px; }
+.plan .tag { position: absolute; top: 18px; right: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--acc); color: var(--on); font-weight: 600; }
+.summary { position: sticky; top: 100px; display: grid; gap: 14px; padding: 30px; border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel2), var(--panel)); }
+.summary h3 { font-size: 32px; }
+.total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block: 14px; border-block: 1px solid var(--line); }
+.total b { font-family: var(--display); font-weight: 700; font-size: 54px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ticks li { display: flex; gap: 14px; align-items: flex-start; }
+.ticks svg { width: 34px; height: 34px; padding: 8px; border-radius: 11px; background: #ff7a1a1f; color: var(--acc2); flex: none; }
+.ticks b { display: block; font-size: 15px; } .ticks span { color: var(--muted); font-size: 14px; }
+.note { margin: 0; color: var(--muted); font-size: 13.5px; text-align: center; }
+
+/* ---------- feature browser ---------- */
+.fxwrap { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.fx-list { display: grid; gap: 6px; max-height: 620px; overflow: auto; padding: 8px; border-radius: 24px; border: 1px solid var(--line); background: var(--panel); scrollbar-width: thin; scrollbar-color: #ff7a1a55 transparent; }
+.fx-list button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 14px; border-radius: 16px; text-align: left; color: var(--muted); font-weight: 700; font-size: 14.5px; transition: background .25s, color .25s; }
+.fx-list button i { font-style: normal; font-family: var(--mono); font-size: 11px; width: 26px; color: #ff7a1a99; }
+.fx-list button em { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #ffffff0d; }
+.fx-list button:hover { background: #ffffff09; color: var(--text); }
+.fx-list button[aria-selected="true"] { background: linear-gradient(90deg, #ff7a1a2e, #ff7a1a0d); color: var(--text); box-shadow: inset 0 0 0 1px #ff7a1a4d; }
+.fx-panel { position: relative; padding: 38px; border-radius: 28px; border: 1px solid var(--line); background: radial-gradient(60% 60% at 100% 0%, #ff6a0022, transparent), linear-gradient(180deg, var(--panel2), var(--panel)); min-height: 420px; }
+.fx-panel.swap { animation: panelIn .45s var(--ease); }
+@keyframes panelIn { from { opacity: 0; translate: 0 12px; } }
+.fx-panel h3 { font-size: clamp(30px, 3.6vw, 46px); margin: 10px 0 12px; }
+.fx-panel > p { color: var(--muted); max-width: 56ch; margin: 0 0 24px; }
+.fx-panel .chips { gap: 9px; } .fx-panel .chip { padding: 8px 15px; font-size: 14px; transition: border-color .25s, background .25s, transform .3s var(--ease); }
+.fx-panel .chip:hover { border-color: #ff7a1a88; background: #ff7a1a14; transform: translateY(-2px); }
+.fx-panel .chip.more { color: var(--acc2); border-style: dashed; border-color: #ff7a1a66; }
+
+/* ---------- gallery ---------- */
+.gallery { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.shot { position: relative; grid-column: span 6; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: #0d0a07; cursor: zoom-in; transition: transform .45s var(--ease), border-color .3s; padding: 0; }
+.shot:first-child { grid-column: span 12; aspect-ratio: 21 / 9; }
+.shot:nth-child(n+2) { grid-column: span 4; }
+.shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.shot:hover { transform: translateY(-4px); border-color: #ff7a1a88; } .shot:hover img { transform: scale(1.05); }
+.shot span { position: absolute; left: 16px; bottom: 16px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #0a0806cc; border: 1px solid var(--line2); backdrop-filter: blur(8px); }
+.lb { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #050302ee; backdrop-filter: blur(10px); padding: 24px; }
+.lb[hidden] { display: none; } .lb img { max-height: 86vh; max-width: min(1280px, 100%); border-radius: 16px; border: 1px solid var(--line2); }
+.lb-btn { position: absolute; width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--line2); background: #ffffff10; font-size: 26px; display: grid; place-items: center; transition: background .2s; } .lb-btn:hover { background: #ff7a1a44; }
+.lb-close { top: 20px; right: 20px; } .lb-prev { left: 20px; top: 50%; } .lb-next { right: 20px; top: 50%; }
+
+/* ---------- table / faq / support ---------- */
+.table-wrap { overflow-x: auto; border-radius: 24px; border: 1px solid var(--line); background: var(--panel); }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td { padding: 18px 24px; text-align: left; border-bottom: 1px solid var(--line); }
+th { font-weight: 500; } tbody tr:last-child td { border-bottom: 0; } tbody tr { transition: background .25s; } tbody tr:hover { background: #ff7a1a0a; }
+td b { font-weight: 700; } .num { font-family: var(--display); font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; text-align: right; } th:last-child { text-align: right; }
+.faq { display: grid; gap: 10px; max-width: 880px; margin-inline: auto; }
+details { border-radius: 20px; border: 1px solid var(--line); background: var(--panel); transition: border-color .25s, background .25s; }
+details:hover { border-color: var(--line2); } details[open] { border-color: #ff7a1a55; background: linear-gradient(180deg, #ff7a1a0d, var(--panel)); }
+summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; font-weight: 700; font-size: 17px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line2); font-size: 20px; color: var(--acc2); transition: transform .35s var(--ease), background .25s; flex: none; }
+details[open] summary::after { transform: rotate(45deg); background: #ff7a1a22; }
+details p { margin: 0; padding: 0 26px 24px; color: var(--muted); max-width: 70ch; animation: fadeDown .35s var(--ease); }
+@keyframes fadeDown { from { opacity: 0; translate: 0 -6px; } }
+.support { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+.cta-panel { position: relative; display: grid; align-content: center; gap: 14px; padding: 48px; border-radius: 30px; border: 1px solid var(--line); background: radial-gradient(80% 120% at 100% 0%, #ff6a003a, transparent 60%), linear-gradient(180deg, var(--panel2), var(--panel)); overflow: hidden; }
+.cta-panel h3 { font-size: clamp(38px, 4.6vw, 62px); } .cta-panel p { margin: 0; color: var(--muted); max-width: 40ch; }
+.helps { display: grid; gap: 12px; }
+.help { position: relative; display: flex; gap: 16px; padding: 22px 24px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); transition: transform .4s var(--ease), border-color .3s; }
+.help:hover { transform: translateY(-3px); border-color: var(--line2); }
+.help svg { width: 44px; height: 44px; padding: 11px; border-radius: 14px; background: #ff7a1a1f; color: var(--acc2); flex: none; }
+.help b { display: block; } .help span { color: var(--muted); font-size: 14.5px; }
+
+/* ---------- footer ---------- */
+footer.site { position: relative; margin-top: 140px; padding-top: 70px; border-top: 1px solid var(--line); overflow: hidden; background: linear-gradient(180deg, transparent, #120e0a 40%); }
+.foot-in { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; position: relative; z-index: 1; }
+.foot-in p { color: var(--muted); max-width: 40ch; margin: 18px 0 0; font-size: 15px; }
+.foot-in h4 { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.foot-in ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .foot-in ul a { color: #dccfc1; transition: color .2s, padding-left .3s var(--ease); } .foot-in ul a:hover { color: var(--acc2); padding-left: 6px; }
+.foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-block: 28px; margin-top: 50px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; position: relative; z-index: 1; }
+.wm { font-family: var(--display); font-weight: 700; font-size: clamp(90px, 21vw, 300px); line-height: .8; letter-spacing: -.04em; text-align: center; color: transparent; -webkit-text-stroke: 1.5px #ff7a1a2e; user-select: none; margin-bottom: -.12em; padding-inline: 10px; white-space: nowrap; }
+
+/* ---------- orbit light borders ---------- */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes orbit { to { --a: 360deg; } }
+.orbit { position: absolute; inset: 0; border-radius: inherit; padding: 1.6px; pointer-events: none; z-index: 4; background: conic-gradient(from var(--a), transparent 0 56%, #ff6a00 74%, #ffc27a 92%, #fff 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: drop-shadow(0 0 7px #ff7a1a); animation: orbit var(--dur, 5s) linear infinite; animation-delay: var(--dl, 0s); transition: opacity .4s; }
+.orbit.hv { opacity: 0; } *:hover > .orbit.hv { opacity: 1; }
+.plan input:checked + span::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.6px; pointer-events: none; background: conic-gradient(from var(--a), transparent 0 56%, #ff6a00 74%, #ffc27a 92%, #fff 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); filter: drop-shadow(0 0 7px #ff7a1a); animation: orbit 4.5s linear infinite; }
+
+/* spotlight + reveal */
+.spot { --mx: 50%; --my: 50%; }
+.spot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(380px circle at var(--mx) var(--my), #ff7a1a26, transparent 60%); z-index: 0; }
+.spot:hover::before { opacity: 1; }
+.rv { opacity: 0; translate: 0 30px; transition: opacity .85s var(--ease), translate .85s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.rv.in { opacity: 1; translate: 0 0; }
+
+/* ---------- products page ---------- */
+.phead { padding-top: 150px; text-align: center; }
+.phead h1 { font-size: clamp(52px, 9vw, 128px); margin-top: 22px; }
+.phead .lead { max-width: 54ch; margin: 22px auto 0; color: #d7c9ba; font-size: 18px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: center; margin-top: 40px; }
+.fchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.fchip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line2); background: var(--panel); color: var(--muted); font-weight: 700; font-size: 14.5px; transition: color .2s, background .25s, border-color .2s; }
+.fchip span { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #ffffff10; }
+.fchip:hover { color: var(--text); background: var(--raised); }
+.fchip[aria-pressed="true"] { color: var(--on); background: linear-gradient(180deg, #ffb25a, #ff7a1a); border-color: transparent; box-shadow: 0 10px 28px -12px #ff7a1a; } .fchip[aria-pressed="true"] span { background: #1a0b0022; }
+.search { display: flex; align-items: center; gap: 10px; min-width: min(100%, 260px); padding: 0 18px; border-radius: 999px; border: 1px solid var(--line2); background: var(--panel); transition: border-color .2s, box-shadow .2s; }
+.search:focus-within { border-color: var(--acc); box-shadow: 0 0 0 4px #ff7a1a22; }
+.search svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.search input { flex: 1; min-width: 0; height: 48px; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 15px; } .search input::placeholder { color: var(--muted); }
+.sort select { height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line2); background: var(--panel); color: var(--text); font: inherit; font-size: 14.5px; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; padding-top: 50px; }
+.pcard { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(180deg, var(--panel2), var(--panel)); overflow: hidden; transition: border-color .3s, transform .45s var(--ease), box-shadow .4s; }
+.pcard:hover { border-color: var(--line2); transform: translateY(-4px); box-shadow: 0 30px 60px -34px #ff7a1a88; }
+.pcard[hidden] { display: none; }
+.pcard-art { position: relative; display: block; overflow: hidden; background: #0d0a07; min-height: 240px; }
+.pcard-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 40%, var(--panel2)); }
+.pcard-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); } .pcard:hover .pcard-art img { transform: scale(1.07); }
+.pc-badge { position: absolute; z-index: 1; top: 14px; left: 14px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--acc); color: var(--on); font-weight: 600; }
+.pcard-body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 11px; padding: 26px 26px 24px 8px; min-width: 0; }
+.pcard-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pcard h3 { font-size: 30px; } .pcard p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.pcard-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pc-price { display: grid; line-height: 1.1; } .pc-price b { font-family: var(--display); font-weight: 700; font-size: 34px; font-variant-numeric: tabular-nums; }
+.pnone { grid-column: 1 / -1; text-align: center; padding: 60px 24px; border: 1px dashed var(--line2); border-radius: 28px; background: var(--panel); } .pnone h3 { font-size: 36px; } .pnone p { color: var(--muted); margin: 8px 0 18px; }
+.perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.perk { position: relative; display: grid; gap: 10px; align-content: start; padding: 26px; border-radius: 24px; border: 1px solid var(--line); background: var(--panel); transition: transform .4s var(--ease), border-color .3s; }
+.perk:hover { transform: translateY(-4px); border-color: var(--line2); }
+.perk svg { width: 46px; height: 46px; padding: 11px; border-radius: 14px; background: #ff7a1a1f; color: var(--acc2); } .perk b { font-size: 17px; } .perk span { color: var(--muted); font-size: 14.5px; }
+.compare tr[hidden] { display: none; }
+
+/* ---------- product detail page ---------- */
+.rhero { position: relative; padding-top: 140px; }
+.rgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+.crumbs { display: flex; gap: 8px; align-items: center; margin-bottom: 22px; } .crumbs a:hover { color: var(--acc2); }
+.rhero h1 { font-size: clamp(46px, 7vw, 96px); margin: 16px 0 0; }
+.rhero .lead { margin: 20px 0 0; color: #d7c9ba; max-width: 46ch; }
+.rprice { display: flex; align-items: baseline; gap: 12px; margin-top: 26px; } .rprice b { font-family: var(--display); font-weight: 700; font-size: 56px; line-height: 1; } .rprice span { color: var(--muted); }
+.rhero .cta-row { margin-top: 24px; }
+.menu-shot { position: relative; padding: 18px; border-radius: 28px; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line2); box-shadow: 0 50px 100px -40px #000, 0 30px 90px -50px #ff7a1a; transform: rotate(1.6deg); transition: transform .5s var(--ease); }
+.menu-shot:hover { transform: rotate(0deg) scale(1.01); }
+.menu-shot img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+.menu-shot::before { content: ""; position: absolute; inset: -30px; z-index: -1; background: radial-gradient(closest-side, #ff6a0044, transparent); filter: blur(30px); }
+.tech { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rel { position: relative; display: grid; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); min-height: 300px; transition: transform .45s var(--ease), border-color .3s; }
+.rel:hover { transform: translateY(-5px); border-color: #ff7a1a77; }
+.rel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); } .rel:hover img { transform: scale(1.06); }
+.rel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #0a0806 8%, #0a080600 65%); }
+.rel div { position: relative; z-index: 1; align-self: end; padding: 24px; display: grid; gap: 4px; } .rel h3 { font-size: 28px; } .rel b { font-family: var(--display); font-weight: 700; color: var(--acc2); font-size: 20px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1020px) {
+  .nav { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 10px); flex-direction: column; margin: 0; padding: 12px; border-radius: 26px; border: 1px solid var(--line2); background: #120e0aee; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); } .nav a { padding: 13px 16px; font-size: 16px; }
+  .bar.open .nav { display: flex; } .menu-btn { display: grid; } .bar-in .btn { margin-left: auto; } .bar-in { gap: 10px; }
+  .pricing, .fxwrap, .support, .rgrid { grid-template-columns: minmax(0, 1fr); } .summary { position: static; } .fx-list { max-height: none; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; } .fx-list button em { display: none; }
+  .bcard, .bcard.b-wide { grid-column: span 6; } .bcard.b-wide { flex-direction: column; }
+  .perks, .tech { grid-template-columns: repeat(2, minmax(0, 1fr)); } .related { grid-template-columns: minmax(0, 1fr); } .foot-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .foot-in > div:first-child { grid-column: 1 / -1; }
+  .f1 { left: 0; } .f2 { right: 0; } .shot:nth-child(n+2) { grid-column: span 6; } .shot:first-child { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 760px) {
+  .sec { padding-block: 84px 0; } .hero, .phead, .rhero { padding-top: 116px; }
+  .bar-in .btn { display: none; } .menu-btn { margin-left: auto; } .brand { font-size: 19px; }
+  .hero-stats div { padding: 12px 18px; flex: 1 1 45%; } .hero-stats div:nth-child(2) { border-right: 0; } .hero-stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .hero-stats b { font-size: 28px; }
+  .stage { margin-top: 56px; } .float { font-size: 12.5px; padding: 8px 12px; } .f3 { display: none; } .win-bar .mono:not(.win-live) { display: none; }
+  .bcard { padding: 22px; } .bcard.b-cta { flex-direction: column; align-items: flex-start; padding: 26px; } .fan { align-self: stretch; max-width: none; height: 190px; } .fan img { width: 100px; height: 150px; }
+  .fan img:nth-child(1) { transform: translateX(-130px) rotate(-12deg); } .fan img:nth-child(2) { transform: translateX(-65px) rotate(-6deg); } .fan img:nth-child(4) { transform: translateX(65px) rotate(6deg); } .fan img:nth-child(5) { transform: translateX(130px) rotate(12deg); }
+  .plans { grid-template-columns: minmax(0, 1fr); } .plan .pr { font-size: 40px; } .fx-panel { padding: 24px; } .shot, .shot:nth-child(n+2) { grid-column: span 12; }
+  .cta-panel { padding: 30px; } .perks, .tech { grid-template-columns: minmax(0, 1fr); } .pgrid { grid-template-columns: minmax(0, 1fr); } .pcard { grid-template-columns: minmax(0, 1fr); } .pcard-art { min-height: 190px; } .pcard-art::after { background: linear-gradient(0deg, var(--panel2), transparent 60%); } .pcard-body { padding: 8px 22px 22px; }
+  .foot-in { grid-template-columns: minmax(0, 1fr); } .toolbar, .search, .sort, .sort select { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; } .rv { opacity: 1; translate: 0 0; transition: none; } .orbit, .scan, .float, .ticker ul, .bg i, .keybox b, .keybox em, .kbar i, .tg::after, .chat span, .seg span { animation: none !important; } .keybox em, .chat span { opacity: 1; } .win { transform: none; }
+}
+
+/* header and footer keep the original Syne + Manrope look */
+.bar, footer.site { --display: var(--chrome-d); --body: var(--chrome-b); font-family: var(--chrome-b); }
+.brand { font-weight: 800; } .brand b { font-weight: 800; } .wm { font-weight: 800; }
+/* content: narrower, evenly proportioned type */
+h1, h2, h3, h4 { letter-spacing: -.025em; line-height: 1.05; }
+.hero h1 { font-size: clamp(46px, 7.6vw, 112px); max-width: 14ch; }
+.phead h1 { font-size: clamp(46px, 7.4vw, 104px); } .rhero h1 { font-size: clamp(42px, 5.8vw, 80px); }
+.sec-head h2 { font-size: clamp(36px, 4.6vw, 62px); }
+.plan .pr, .total b, .rprice b, .pc-price b { letter-spacing: -.03em; font-feature-settings: "tnum"; }
+.plan .pr { font-size: 42px; } .total b { font-size: 48px; } .rprice b { font-size: 50px; }
+.hero-stats b { font-size: 30px; } .num { font-size: 19px; }
+body { font-size: 16px; }
+</style>
+</head><body><header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="#top" aria-label="FusionX home"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZjNzY2Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2ZmN2ExYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmM2QwMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii40NSIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0zMiAzIDU4IDE4djI4TDMyIDYxIDYgNDZWMTh6IiBmaWxsPSJ1cmwoI2cpIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMiAzIDU4IDE4djI4TDMyIDYxIDYgNDZWMTh6IiBmaWxsPSJ1cmwoI3MpIi8+PGcgZmlsbD0iIzBhMDgwNiI+PHBhdGggZD0iTTIwLjUgMTUuNSAxNS41IDIwLjUgMjQuNSAyOS41IDI5LjUgMjQuNXoiLz48cGF0aCBkPSJNNDMuNSA0OC41IDQ4LjUgNDMuNSAzOS41IDM0LjUgMzQuNSAzOS41eiIvPjxwYXRoIGQ9Ik00OC41IDIwLjUgNDMuNSAxNS41IDM0LjUgMjQuNSAzOS41IDI5LjV6Ii8+PHBhdGggZD0iTTE1LjUgNDMuNSAyMC41IDQ4LjUgMjkuNSAzOS41IDI0LjUgMzQuNXoiLz48L2c+PHBhdGggZD0iTTMyIDI1LjUgMzguNSAzMiAzMiAzOC41IDI1LjUgMzJ6IiBmaWxsPSIjZmZmMmRjIi8+PC9zdmc+Cg==" alt="" width="34" height="34"><span>Fusion<b>X</b></span></a>
+  <nav class="nav" aria-label="Main"><a href="products.html">Products</a><a href="#pricing">Pricing</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#status">Status</a><a href="#faq">FAQ</a><a href="#support">Support</a></nav>
+  <a class="btn btn-primary btn-sm" href="#pricing">Get access</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+</div></header>
+<main>
+<section id="top" class="hero"><div class="wrap">
+  <span class="eyebrow mono"><span class="dot"></span>Undetected · Streamproof · Instant delivery</span>
+  <h1>Complete control. <span class="grad">Instant access.</span></h1>
+  <p class="lead">Premium Rust, Wardogs and Rob Run cheats with reliable features, fast updates and straightforward support, all from one place.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="#pricing">See pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn btn-ghost" href="products.html">Browse products</a></div>
+  <div class="hero-stats"><div><b data-count="6">6</b><span>Products</span></div><div><b data-count="4">4</b><span>Games</span></div><div><b>24/7</b><span>Support</span></div><div><b>Instant</b><span>Delivery</span></div></div>
+  <div class="stage">
+    <div class="win"><div class="win-bar"><i></i><i></i><i></i><span class="mono">Rob Run · Player ESP</span><span class="win-live mono"><b></b>Live</span></div>
+      <img src="shot1.jpg" alt="In-game view with the FusionX menu and player outlines" width="1280" height="720"><div class="scan" aria-hidden="true"></div></div>
+    <span class="float f1"><i class="dot"></i>Undetected</span>
+    <span class="float f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="m3 3 18 18"/></svg>Streamproof</span>
+    <span class="float f3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Instant delivery</span>
+  </div>
+</div>
+<div class="ticker" aria-hidden="true"><ul><li>Rob Run</li><li>Rust</li><li>Wardogs</li><li>Fortnite</li><li>HWID Spoofer</li><li>Undetected</li><li>Streamproof</li><li>Instant delivery</li></ul></div>
+</section>
+
+<section id="why" class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">What you get</span><h2>Why <span class="grad">FusionX</span></h2></div><p>Buy, get your key, launch. Everything is set up to get you playing in minutes and keep you covered after that.</p></div>
+  <div class="bento">
+    <article class="bcard b-wide"><div class="bc-text"><span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><h3>Instant delivery</h3><p>Your key is ready the moment the order completes. No waiting, no manual approval.</p></div>
+      <div class="bc-vis" aria-hidden="true"><span class="mono">Order complete</span><div class="keybox"><b>FSX-7F3A-91DC-E204</b><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Delivered</em></div><div class="kbar"><i></i></div></div></article>
+    <article class="bcard b-wide"><div class="bc-text"><span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="m3 3 18 18"/></svg></span><h3>Streamproof</h3><p>The cheat is hidden from game capture, so streams and recordings stay clean.</p></div>
+      <div class="bc-vis" aria-hidden="true"><div class="trow"><span>Game capture</span><i class="tg"></i></div><div class="trow"><span>Screen share</span><i class="tg"></i></div><div class="trow"><span>Recordings</span><i class="tg"></i></div></div></article>
+    <article class="bcard"><span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>24/7 support</h3><p>A real person on Discord around the clock, for setup and order help.</p><div class="chat" aria-hidden="true"><span class="m1">Stuck on setup?</span><span class="m2">On it. One sec.</span></div></article>
+    <article class="bcard"><span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>No special setup</h3><p>Windows 10 and 11 on Intel or AMD. No USB device, BIOS change or Windows feature.</p><ul class="mini-ticks"><li>Windows 10 and 11</li><li>Intel and AMD</li><li>No BIOS changes</li></ul></article>
+    <article class="bcard"><span class="bc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="18" r="2" fill="currentColor"/></svg></span><h3>Configs that travel</h3><p>Three slots, file save and load, and clipboard export to share a setup.</p><div class="seg" aria-hidden="true"><span>Legit</span><span>Rage</span><span>Other</span></div></article>
+    <article class="bcard b-cta"><div class="bc-text"><span class="mono">The lineup</span><h3>Six products.<br><span class="grad">Four games.</span></h3><p>Rob Run, Rust, Wardogs, Fortnite and an HWID spoofer, each with its status shown before you buy.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="products.html">Browse all products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
+      <div class="fan" aria-hidden="true"><img src="rust-internal.jpg" alt="" loading="lazy"><img src="wardogs-external.jpg" alt="" loading="lazy"><img src="rust-external.jpg" alt="" loading="lazy"><img src="fortnite-external.jpg" alt="" loading="lazy"><img src="hero.jpg" alt="" loading="lazy" style="object-position:80% center"></div></article>
+  </div></div></section>
+
+<section id="pricing" class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">Plans</span><h2>Choose a <span class="grad">plan</span></h2></div><p>Every plan includes the full menu and all updates during your access. Lifetime is one payment for every future update.</p></div>
+  <div class="ptabs" data-tabs role="tablist" aria-label="Product"><button class="ptab" role="tab" data-p="rob" aria-selected="true">Rob Run External</button><button class="ptab" role="tab" data-p="rust" aria-selected="false">Rust External</button></div>
+  <div class="pricing"><fieldset class="plans"><legend class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Plan length</legend></fieldset>
+    <aside class="summary" aria-live="polite">
+          <span class="mono">Your selection</span>
+          <h3 data-sum-name>Rob Run External</h3>
+          <div class="total"><span class="mono" data-sum-plan>3 day</span><b data-sum-price>$9.99</b></div>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><div><b>Supported systems</b><span>Windows 10 and 11</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div><b>Processor support</b><span>Intel and AMD</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><b>No special requirements</b><span>No USB, BIOS or Windows features required</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="m3 3 18 18"/></svg><div><b>Streamproof</b><span>Cheat hidden from game capture</span></div></li>
+          </ul>
+          <a class="btn btn-primary" data-checkout href="index.html#support">Get access</a>
+          <p class="note">Questions about a plan? Ask in Discord before you buy.</p>
+        </aside></div>
+</div></section>
+
+<section id="features" class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">Rob Run External</span><h2>Every <span class="grad">feature</span></h2></div><p>Browse the feature groups in the menu. Pick a group to see what is inside.</p></div>
+  <div class="fxwrap" data-features="ROB_GROUPS"><div class="fx-list" role="tablist" aria-label="Feature groups"></div><div class="fx-panel" role="tabpanel" aria-live="polite"></div></div>
+</div></section>
+
+<section id="gallery" class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">In game</span><h2>See it <span class="grad">running</span></h2></div><p>Real screenshots from the menu. Click any image to enlarge it.</p></div>
+  <div class="gallery" id="gallery-grid"></div>
+</div></section>
+
+<section id="status" class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">Live status</span><h2>Product <span class="grad">status</span></h2></div><p>Check a product before you buy or launch. If a status changes, announcements go out on Discord.</p></div>
+  <div class="table-wrap"><table><thead><tr><th class="mono">Product</th><th class="mono">Status</th><th class="mono">Systems</th><th class="mono">From</th></tr></thead><tbody>
+<tr><td><b>Rob Run External</b></td><td><span class="pill"><i></i>Undetected</span></td><td>Windows 10 and 11</td><td class="num">$4.99</td></tr><tr><td><b>Rust External</b></td><td><span class="pill"><i></i>Undetected</span></td><td>Windows 10 and 11</td><td class="num">$7.99</td></tr><tr><td><b>Wardogs External</b></td><td><span class="pill"><i></i>Undetected</span></td><td>Windows 10 and 11</td><td class="num">$4.99</td></tr><tr><td><b>Rust Internal</b></td><td><span class="pill"><i></i>Undetected</span></td><td>Windows 10 and 11</td><td class="num">$8.99</td></tr><tr><td><b>Fortnite External</b></td><td><span class="pill"><i></i>Undetected</span></td><td>Windows 10 and 11</td><td class="num">$7.99</td></tr><tr><td><b>HWID Spoofer</b></td><td><span class="pill"><i></i>Undetected</span></td><td>Windows 10 and 11</td><td class="num">$18.99</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section id="faq" class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">Before you buy</span><h2>Ques<span class="grad">tions</span></h2></div><p>Short answers to what people ask most. Anything else, ask on Discord.</p></div>
+  <div class="faq">
+    <details open><summary>What do I need to run it?</summary><p>Windows 10 or 11 on an Intel or AMD processor. No USB device, BIOS change or special Windows feature is required.</p></details>
+    <details><summary>Is it visible when I stream or record?</summary><p>No. The cheat is hidden from game capture, so it does not show up in streams or recordings.</p></details>
+    <details><summary>How fast do I get access after paying?</summary><p>Delivery is instant. Your key is available as soon as the order completes.</p></details>
+    <details><summary>Can I save and share my settings?</summary><p>Yes. There are three config slots (Legit, Rage and Other), file saving and loading, and clipboard export and import so you can share a config.</p></details>
+    <details><summary>Which plan should I pick?</summary><p>Start with a 1 day or 3 day plan to try it. The 1 month plan has the lowest price per day for regular play, and Lifetime is a single payment that covers every future update.</p></details>
+    <details><summary>Where do I get help?</summary><p>Support is available around the clock on Discord, along with updates and the community.</p></details>
+  </div>
+</div></section>
+
+<section id="support" class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="mono">Support and community</span><h2>Talk to <span class="grad">us</span></h2></div><p>Plan questions, setup help and update announcements all live in one place.</p></div>
+  <div class="support"><div class="cta-panel"><h3>Join our <span class="grad">Discord</span></h3><p>Support, updates and community, available 24/7.</p>
+      <div class="cta-row"><a class="btn btn-primary" data-discord href="https://discord.com" target="_blank" rel="noopener">Open Discord <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn btn-ghost" href="#pricing">Back to plans</a></div></div>
+    <div class="helps">
+      <div class="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><b>Setup and injection help</b><span>Get walked through your first launch.</span></div></div>
+      <div class="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><div><b>Order and key issues</b><span>Instant delivery, with a person on hand if it goes wrong.</span></div></div>
+      <div class="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10A8 8 0 0 0 6 6L4 10m16 4-2 4a8 8 0 0 1-14-4"/></svg><div><b>Update announcements</b><span>Status changes and new features posted first on Discord.</span></div></div>
+    </div></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-in">
+    <div><a class="brand" href="index.html"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZjNzY2Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2ZmN2ExYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmM2QwMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJzIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii40NSIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0zMiAzIDU4IDE4djI4TDMyIDYxIDYgNDZWMTh6IiBmaWxsPSJ1cmwoI2cpIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMiAzIDU4IDE4djI4TDMyIDYxIDYgNDZWMTh6IiBmaWxsPSJ1cmwoI3MpIi8+PGcgZmlsbD0iIzBhMDgwNiI+PHBhdGggZD0iTTIwLjUgMTUuNSAxNS41IDIwLjUgMjQuNSAyOS41IDI5LjUgMjQuNXoiLz48cGF0aCBkPSJNNDMuNSA0OC41IDQ4LjUgNDMuNSAzOS41IDM0LjUgMzQuNSAzOS41eiIvPjxwYXRoIGQ9Ik00OC41IDIwLjUgNDMuNSAxNS41IDM0LjUgMjQuNSAzOS41IDI5LjV6Ii8+PHBhdGggZD0iTTE1LjUgNDMuNSAyMC41IDQ4LjUgMjkuNSAzOS41IDI0LjUgMzQuNXoiLz48L2c+PHBhdGggZD0iTTMyIDI1LjUgMzguNSAzMiAzMiAzOC41IDI1LjUgMzJ6IiBmaWxsPSIjZmZmMmRjIi8+PC9zdmc+Cg==" alt="" width="34" height="34"><span>Fusion<b>X</b></span></a>
+      <p>FusionX provides premium Rust, Wardogs and Rob Run cheats with reliable features, fast updates, instant delivery and straightforward support.</p></div>
+    <div><h4>Games</h4><ul><li><a href="products.html?game=robrun">Rob Run</a></li><li><a href="products.html?game=rust">Rust</a></li><li><a href="products.html?game=wardogs">Wardogs</a></li><li><a href="products.html?game=fortnite">Fortnite</a></li><li><a href="products.html?game=spoofer">HWID Spoofer</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="products.html">All products</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#status">Status</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#support">Support</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span>© 2026 FusionX</span><span>Instant delivery · 24/7 support</span></div>
+</div><div class="wm" aria-hidden="true">FusionX</div></footer>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer"><button class="lb-btn lb-close" id="lb-close" aria-label="Close">×</button><button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">‹</button><img id="lb-img" alt=""><button class="lb-btn lb-next" id="lb-next" aria-label="Next">›</button></div>
+<script>/* FusionX product data */
+var ROB_GROUPS = [{"label": "COMBAT", "title": "Aimbot & Targeting", "desc": "Configure normal or silent aim with prediction, customizable targeting, humanization, and aiming visuals.", "items": ["Normal Aimbot", "Silent Aim", "Adjustable Silent Aim Hitchance", "Movement Prediction", "Auto Shoot with Silent Aim and Visibility Check", "Custom Aim Keybind", "Player Role and Team Filters", "Aim Bone Selection", "Visibility Check", "Ignore Knocked Players", "Keep Target", "Aimbot Smoothing", "Aimbot Humanization", "Aimbot Deadzone", "Adjustable Aim Radius", "Maximum Aim Distance", "Customizable FOV Circle", "Dynamic FOV Circle", "Customizable Target Line", "Target Line Only While Active"], "more": 0}, {"label": "PLAYER ESP", "title": "Detailed Player Visuals", "desc": "Display player information with separate settings for every role, visibility-based colors, and useful status indicators.", "items": ["Skeleton ESP", "Box ESP", "Player Names", "Distance ESP", "Clan Tags", "Held Item ESP", "Held Item Rarity Colors", "Reloading Indicator", "In-Vehicle Indicator", "Armor Indicator", "Crouching Indicator", "Sprinting Indicator", "Knocked Player Indicator", "Visibility Check", "Separate Visible and Hidden Colors", "Custom Team Color", "Adjustable Render Distance", "Individual Settings for All Seven Player Roles"], "more": 14}, {"label": "LOOT ESP", "title": "Loot & Item Visuals", "desc": "Find items using detailed labels, value information, and customizable category or rarity filters.", "items": ["Loot Names", "Loot Distance", "Loot Value Display", "Minimum Loot Value Filter", "Category-Based Filtering", "Rarity-Based Filtering", "Custom Category and Rarity Colors", "Weapon Filters", "Ammo Filters", "Armor and Equipment Filters", "Medicine and Grenade Filters", "Key and Tool Filters", "Cash and Valuables Filters", "Other Item Filter", "Adjustable Render Distance"], "more": 11}, {"label": "WORLD ESP", "title": "World Objects & Hidden Players", "desc": "Locate useful world objects and mark suspected hiding places with the missing player's identity and time last seen.", "items": ["Cargo ESP", "Cargo Value Display", "Container ESP", "ATM ESP", "Door ESP", "Cash ESP", "Cash Names and Values", "Hide Spot ESP", "Possible Hidden Player Markers", "Hidden Player Name and Role", "Time Since Last Seen", "Distance Display", "Custom Object Colors", "Separate Render Distance Limits"], "more": 10}, {"label": "SKIN CHANGER", "title": "Character & Weapon Skin Changer", "desc": "Customize your character and weapons through searchable cosmetic catalogs with image previews and saved selections.", "items": ["Weapon Skin Selection", "Separate Skin Selections per Weapon Family", "Outfit Selection", "Hair Styles", "Head Selection", "Beard Styles", "Face Marks", "Bag Selection", "Mask Selection", "Keychain Selection", "Makeup Selection", "Hair Colors and Highlights", "Eyebrow Colors", "Beard Colors and Highlights", "Skin Color", "Eye Color", "Eye and Lip Makeup Colors", "Searchable Cosmetic Catalog", "Cosmetic Preview Images", "Rarity Indicators", "Restore Original Appearance per Category", "Restore Original Weapon Appearance", "Character and Weapon Selections Saved in Configs"], "more": 19}, {"label": "MISC", "title": "Movement & Utilities", "desc": "Customize movement and camera controls, reveal loot instantly, and display item values directly in your inventory.", "items": ["Instant Loot Search", "Inventory Item Value Display", "Custom Inventory Value Text Color", "No Flash", "Omni Sprint", "Auto Sprint", "FOV Changer", "Adjustable Field of View", "Zoom", "Custom Zoom Keybind", "Adjustable Zoom FOV", "Freecam", "Custom Freecam Keybind", "Adjustable Freecam Speed", "Battle Mode", "Custom Battle Mode Keybind"], "more": 12}, {"label": "LOBBY", "title": "Lobby & Friends", "desc": "Browse the lobby, track last-seen locations, manage saved friends, and keep player information visible in a movable widget.", "items": ["Lobby Player List", "Player Names and Clan Tags", "Player Roles", "Last-Seen Locations", "Search by Player, Clan, or Location", "Add and Remove Friends", "Persistent Friends List", "Online and Offline Friend Display", "Friend Highlighting", "Player and Friend Counts", "Movable Lobby Viewer Widget", "Custom Lobby Widget Font"], "more": 8}, {"label": "RADAR", "title": "Player & Vehicle Radar", "desc": "Track players and vehicles on a standalone radar, the game map, or the minimap with individual filters and colors.", "items": ["Standalone Radar", "Map Radar", "Minimap Radar", "Combined Map and Minimap Mode", "Adjustable Minimap Scale", "Player Role Filters", "Individual Role Colors", "Vehicle Type Filters", "Individual Vehicle Colors", "Car, Police Car, Van, and Helicopter Tracking", "Show Teammates", "Player Names on Minimap", "Player Names on Map Hover", "Distance Visualizer", "Orientation Lock", "Adjustable Radar Range", "Adjustable Radar Size", "Adjustable Indicator Size", "Custom Background Color", "Adjustable Background Transparency"], "more": 16}, {"label": "BODYBAG ESP", "title": "Bodybags & Despawn Timers", "desc": "Locate bodybags and see how much time remains before they disappear.", "items": ["Bodybag ESP", "Bodybag Names", "Bodybag Distance", "Despawn Countdown", "Custom Bodybag Color", "Adjustable Render Distance"], "more": 2}, {"label": "CHAMS", "title": "Player & Local Chams", "desc": "Apply null-material chams to other players or your own character with independent controls for each.", "items": ["Player Null Chams", "Local Player Null Chams", "Independent Player and Local Toggles"], "more": 0}, {"label": "BASE ESP", "title": "Bases & Buildings", "desc": "View nearby bases with ownership details, resource summaries, building information, and defensive systems.", "items": ["Base Overview ESP", "Base Owner Display", "Base Clan Display", "Base Cash Display", "Base Status and Timers", "Storage Summary", "Cargo Summary", "Workbench Summary", "Defense Summary", "Base Module Information", "Building ESP", "Storage ESP with Contents", "Base Cargo ESP with Contents", "Defense ESP with Status and Timers", "Garage ESP with Contents", "Names and Distances", "Separate Category Colors", "Separate Render Distance Limits"], "more": 14}, {"label": "WORKBENCH ESP", "title": "Workbenches & Production", "desc": "Monitor workbenches and production systems with individual filters, contents, status information, and timers.", "items": ["Laundering Desk ESP", "Cargo Opening Workbench ESP", "Cargo Exchange Workbench ESP", "Production Workbench ESP", "Grow Table ESP", "Crypto Farm ESP", "Workbench Names", "Workbench Status", "Workbench Contents", "Workbench Timers", "Individual Workbench Type Filters", "Individual Workbench Colors", "Distance Display", "Adjustable Render Distance"], "more": 10}, {"label": "VEHICLE ESP", "title": "Vehicle Tracking", "desc": "Locate vehicles with ownership information and separate filters and colors for each vehicle type.", "items": ["Car ESP", "Police Car ESP", "Van ESP", "Helicopter ESP", "Vehicle Names", "Vehicle Distance", "Vehicle Ownership", "Individual Vehicle Type Filters", "Individual Vehicle Colors", "Adjustable Render Distance"], "more": 6}, {"label": "SECURITY ESP", "title": "Cameras & Alarms", "desc": "Locate surveillance equipment and alarms with filters for hacked or disabled devices.", "items": ["Camera ESP", "Alarm ESP", "Hacked Camera Filter", "Disabled Camera Filter", "Hacked Alarm Filter", "Camera and Alarm Distances", "Separate Camera and Alarm Colors", "Separate Render Distance Limits"], "more": 4}, {"label": "DIRECTIONAL VISUALS", "title": "Off-Screen Player Indicators", "desc": "Locate players outside your view with directional arrows, role filters, and adjustable size and positioning.", "items": ["Off-Screen Player Arrows", "Player Role Filters", "Role-Based Colors", "Adjustable Arrow Size", "Adjustable Arrow Radius"], "more": 1}, {"label": "CUSTOMIZATION", "title": "Settings & Configs", "desc": "Personalize your menu and visual text, save multiple configurations, and share settings through the clipboard.", "items": ["Three Config Slots: Legit, Rage, Other", "Config File Saving and Loading", "Clipboard Config Export", "Clipboard Config Import", "Custom Menu Accent Color", "Custom Menu Keybind", "Separate Top, Bottom, and General ESP Fonts", "Outline Text Effect", "Drop Shadow Text Effect", "Movable and Resizable Menu"], "more": 6}];
+var RUST_GROUPS = [{"label": "COMBAT", "title": "Aimbot & Combat", "desc": "Advanced targeting features with customizable accuracy, hitboxes, and aiming behavior.", "items": ["Aimbot", "Silent Aim", "Custom Hitbox Selection", "Aim Smoothing", "Adjustable Aim FOV", "Adjustable Hitchance", "Target Teammates", "Target Wounded Players", "FOV Circle", "Target Line", "Hitbox Override"], "more": 0}, {"label": "WEAPONS", "title": "Weapon Modifications", "desc": "Fine-tune weapon behavior with adjustable recoil, spread, and projectile settings.", "items": ["Recoil Control (X/Y)", "Spread Control", "Fast Bullets", "Shotgun No Spread", "Instant Eoka", "Adjustable Eoka Success Rate"], "more": 2}, {"label": "PLAYER ESP", "title": "Player Visuals", "desc": "Track nearby players with customizable ESP overlays and detailed player information.", "items": ["Player ESP", "Player Names", "2D Boxes & Corner Boxes", "Bounding Boxes", "Skeleton ESP", "Held Item ESP", "Distance ESP", "Player Chams", "Visibility Check", "Wounded & Sleeper ESP", "Dead Player ESP", "Teammate ESP", "Player Status Flags", "Off-Screen Indicators", "Player Item Hotbar"], "more": 11}, {"label": "NPC ESP", "title": "NPC Visuals", "desc": "Locate NPCs with dedicated visual overlays and customizable display options.", "items": ["NPC ESP", "NPC Names", "NPC Boxes", "NPC Skeletons", "NPC Chams", "NPC Distance", "Adjustable NPC Render Distance"], "more": 3}, {"label": "WORLD ESP", "title": "Resources & Collectables", "desc": "Quickly locate valuable resources and collectable items throughout the map.", "items": ["Sulfur Ore", "Metal Ore", "Stone Ore", "HQM Ore", "Hemp", "Mushrooms", "Potatoes", "Pumpkins", "Corn", "Food Crates", "Resource Names & Distance", "Custom Render Distances"], "more": 8}, {"label": "LOOT ESP", "title": "Loot & Containers", "desc": "Identify valuable loot, dropped items, and containers from a distance.", "items": ["Airdrops", "Hackable Crates", "Bradley Crates", "Helicopter Crates", "Elite Crates", "Military Crates", "Basic Crates", "Tool Crates", "Barrels", "Oil Barrels", "Diesel Barrels", "Dropped Weapons", "Dropped Backpacks", "Player Corpses"], "more": 10}, {"label": "BASE ESP", "title": "Deployables & Raids", "desc": "Locate base deployables, detect dangerous traps, and monitor nearby raid activity.", "items": ["Tool Cupboards", "Uncovered Stashes", "Tier 1, 2 & 3 Workbenches", "Landmines", "Shotgun Traps", "Auto Turrets", "SAM Sites", "Raid Type ESP", "Raid Timer", "Raid Distance", "Explosive Type Filters"], "more": 7}, {"label": "VEHICLES", "title": "Vehicles & Animals", "desc": "Track vehicles, wildlife, and major world events with dedicated ESP options.", "items": ["Patrol Helicopter", "Helicopter Weakspot Aimbot", "Helicopter Weakspot Health", "Bradley APC", "Minicopters", "Scrap Helicopters", "Small Boats", "RHIB Boats", "Motorbikes", "Pedal Bikes", "Horses", "Bears, Wolves & Boars", "Sharks & Chickens", "Crocodiles, Panthers, Snakes & Tigers"], "more": 10}, {"label": "MISC", "title": "Movement & Utility", "desc": "Useful gameplay tools and quality-of-life improvements for everyday Rust gameplay.", "items": ["Fast Loot", "Instant Revive", "Ignore Player Collision", "Zoom", "Bright Night", "Remove Layers", "Battle Mode", "Battle Mode Indicator", "Add Friend & Enemy Keybinds", "Enemy Proximity Alerts", "Custom Crosshair"], "more": 7}, {"label": "CUSTOMIZATION", "title": "Visual Customization", "desc": "Personalize your game visuals with custom colors, effects, and display settings.", "items": ["Custom Sky Color", "Custom Sun Color", "Custom Night Sky", "Custom Moon Color", "Custom Stars", "Adjustable Star Size & Brightness", "Hand Chams", "Weapon Chams", "Multiple Chams Styles", "Custom ESP Colors", "Radar", "Radar Distance Visualizer", "Radar Size & Transparency", "ESP Font & Outline Settings"], "more": 10}, {"label": "CONFIGS", "title": "Configs & Settings", "desc": "Customize your experience with flexible menu settings, ESP options, and performance optimizations.", "items": ["Config System", "Custom Menu Colors", "Custom Keybinds", "ESP Font Selection", "ESP Outline Styles"], "more": 1}];
+var ROB_PLANS = [
+  { id: "1d",   name: "1 day",    price: 4.99, url: "https://buy.stripe.com/9B6fZa696bPK214gvE9sk05",   note: "Try it today!" },
+  { id: "3d",   name: "3 day",    price: 9.99, url: "https://buy.stripe.com/9B614g1SQ8Dy5dg7Z89sk06",   note: "$3.33 per day", tag: "Most popular" },
+  { id: "1w",   name: "1 week",   price: 17.99, url: "https://buy.stripe.com/28E5kw6966vqaxA5R09sk07",  note: "$2.57 per day" },
+  { id: "1m",   name: "1 month",  price: 34.99, url: "https://buy.stripe.com/00w28kbtq7zu7logvE9sk08",  note: "$1.17 per day" },
+  { id: "life", name: "Lifetime", price: 119.99, url: "https://buy.stripe.com/dRm8wI0OMbPKeNQfrA9sk09", note: "One payment, every future update", tag: "Best value", wide: true }
+];
+var RUST_PLANS = [
+  { id: "1d",   name: "1 day",    price: 7.99, url: "https://buy.stripe.com/3cI9AMfJG9HC7lo3IS9sk0a",   note: "Try it today!" },
+  { id: "3d",   name: "3 day",    price: 15.99, url: "https://buy.stripe.com/28EaEQdBy3jecFI7Z89sk0b",  note: "$5.33 per day", tag: "Most popular" },
+  { id: "1w",   name: "1 week",   price: 29.99, url: "https://buy.stripe.com/6oU00c0OM072bBEa7g9sk0c",  note: "$4.28 per day" },
+  { id: "1m",   name: "1 month",  price: 59.99, url: "https://buy.stripe.com/4gM4gs7dacTO5dg1AK9sk0d",  note: "$2 per day" },
+  { id: "life", name: "Lifetime", price: 299.99, url: "https://buy.stripe.com/28EaEQdBycTOaxAdjs9sk0e", note: "One payment, every future update", tag: "Best value", wide: true }
+];
+/* set these to your real links */
+var FX_CONFIG = { checkout: "", discord: "https://discord.gg/ukUSvf4Cv" };
+var SHOTS = [["shot1.jpg", "Player ESP"], ["shot3.jpg", "Skin changer"], ["shot4.jpg", "Loot filters"], ["shot5.jpg", "Radar"]];
+</script><script>/* FusionX behaviour: shared effects + page modules. Data lives in data.js. */
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var $ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var money = function (n) { return "$" + n.toFixed(2); };
+
+  /* ---------- backdrop + progress ---------- */
+  var bg = document.createElement("div"); bg.className = "bg"; bg.setAttribute("aria-hidden", "true"); bg.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i>'; document.body.prepend(bg);
+  var pr = document.createElement("div"); pr.className = "progress"; pr.setAttribute("aria-hidden", "true"); document.body.prepend(pr);
+
+  /* ---------- header ---------- */
+  var bar = $(".bar")[0], mb = $(".menu-btn")[0];
+  if (mb) {
+    mb.addEventListener("click", function () { var o = bar.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
+    $(".nav a").forEach(function (a) { a.addEventListener("click", function () { bar.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); }); });
+  }
+  var here = (location.pathname.split("/").pop() || "index.html");
+  var spyLinks = $(".nav a").filter(function (a) { var h = a.getAttribute("href"); return h.indexOf("#") > -1 && (h.split("#")[0] === "" || h.split("#")[0] === here); });
+  var spySecs = spyLinks.map(function (a) { return document.getElementById(a.getAttribute("href").split("#")[1]); });
+  $(".nav a").forEach(function (a) { var h = a.getAttribute("href"); if (h.indexOf("#") < 0 && h === here) a.setAttribute("aria-current", "true"); });
+
+  /* ---------- scroll-linked ---------- */
+  var stage = $(".stage")[0], wm = $(".wm")[0], ticking = false;
+  function onScroll() {
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    pr.style.transform = "scaleX(" + (h > 0 ? Math.min(1, y / h) : 0) + ")";
+    if (bar) bar.classList.toggle("scrolled", y > 10);
+    if (stage && !reduce) { var r = stage.getBoundingClientRect(); stage.style.setProperty("--p", Math.max(0, Math.min(1, (innerHeight * .95 - r.top) / (innerHeight * .75))).toFixed(3)); }
+    if (wm && !reduce) { var q = wm.getBoundingClientRect(); wm.style.transform = "translateY(" + Math.max(0, (innerHeight - q.top) * -.05).toFixed(1) + "px)"; }
+    if (spyLinks.length) {
+      var cur = -1, line = y + 160; spySecs.forEach(function (s, i) { if (s && s.offsetTop <= line) cur = i; });
+      spyLinks.forEach(function (a, i) { if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    }
+    ticking = false;
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  if (stage && reduce) stage.style.setProperty("--p", 1);
+
+  /* ---------- page modules ---------- */
+  function buildPlans(root, plans, label) {
+    var fs = $(".plans", root)[0], name = $("[data-sum-name]", root)[0], plan = $("[data-sum-plan]", root)[0], price = $("[data-sum-price]", root)[0], go = $("[data-checkout]", root)[0];
+    var cur = 1;
+    function paint() {
+      fs.innerHTML = plans.map(function (p, i) {
+        return '<label class="plan' + (p.wide ? " wide" : "") + '"><input type="radio" name="plan-' + label + '" value="' + i + '"' + (i === cur ? " checked" : "") + '><span>' +
+          (p.tag ? '<em class="tag">' + esc(p.tag) + "</em>" : "") + '<span class="nm">' + esc(p.name) + '</span><span class="pr">' + money(p.price) + '</span><span class="nt">' + esc(p.note) + "</span></span></label>";
+      }).join("");
+      $("input", fs).forEach(function (r) { r.addEventListener("change", function () { cur = +r.value; sum(); }); });
+      $(".plan > span", fs).forEach(function (n) { n.style.position = "relative"; });
+      spotlight(fs);
+      sum();
+    }
+    function sum() { var p = plans[cur]; plan.textContent = p.name; price.textContent = money(p.price); name.textContent = label; if (go) go.href = p.url || FX_CONFIG.checkout || "index.html#support"; }
+    paint();
+    return { set: function (pl, lb) { plans = pl; label = lb; cur = Math.min(1, plans.length - 1); paint(); } };
+  }
+  var pricing = $("#pricing")[0];
+  if (pricing && window.ROB_PLANS) {
+    var rust = $("[data-tabs]", pricing)[0];
+    var pp = buildPlans(pricing, ROB_PLANS, "Rob Run External");
+    if (rust) $("[role=tab]", rust).forEach(function (t) { t.addEventListener("click", function () {
+      $("[role=tab]", rust).forEach(function (x) { x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+      if (t.dataset.p === "rust") pp.set(RUST_PLANS, "Rust External"); else pp.set(ROB_PLANS, "Rob Run External");
+    }); });
+  }
+  var rp = $("#rust-plans")[0];
+  if (rp && window.RUST_PLANS) buildPlans(rp, RUST_PLANS, "Rust External");
+
+  $("[data-features]").forEach(function (root) {
+    var groups = window[root.dataset.features], list = $(".fx-list", root)[0], panel = $(".fx-panel", root)[0], cur = 0;
+    list.innerHTML = groups.map(function (g, i) { return '<button type="button" role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '"><i>' + String(i + 1).padStart(2, "0") + "</i>" + esc(g.label) + "<em>" + (g.items.length + (g.more || 0)) + "</em></button>"; }).join("");
+    function show(i, anim) {
+      var g = groups[i]; cur = i;
+      $("button", list).forEach(function (b, k) { b.setAttribute("aria-selected", k === i); });
+      panel.innerHTML = '<span class="mono">' + esc(g.label) + " · " + (g.items.length + (g.more || 0)) + ' features</span><h3>' + esc(g.title) + "</h3><p>" + esc(g.desc) + '</p><div class="chips">' +
+        g.items.map(function (x) { return '<span class="chip">' + esc(x) + "</span>"; }).join("") + (g.more ? '<span class="chip more">+' + g.more + " more</span>" : "") + "</div>";
+      if (anim) { panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap"); }
+    }
+    list.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) show(+b.dataset.i, true); });
+    show(0, false);
+  });
+
+  var gal = $("#gallery-grid")[0];
+  if (gal && window.SHOTS) {
+    gal.innerHTML = SHOTS.map(function (s, i) { return '<button class="shot rv" type="button" data-i="' + i + '" aria-label="Open ' + esc(s[1]) + '"><img src="' + s[0] + '" alt="' + esc(s[1]) + ' screenshot" loading="lazy"><span>' + esc(s[1]) + "</span></button>"; }).join("");
+    var g$ = function (i) { return document.getElementById(i); }, lb = g$("lb"), li = g$("lb-img"), idx = 0;
+    var open = function (i) { idx = (i + SHOTS.length) % SHOTS.length; li.src = SHOTS[idx][0]; li.alt = SHOTS[idx][1]; lb.hidden = false; document.body.style.overflow = "hidden"; };
+    var close = function () { lb.hidden = true; document.body.style.overflow = ""; };
+    gal.addEventListener("click", function (e) { var b = e.target.closest(".shot"); if (b) open(+b.dataset.i); });
+    g$("lb-close").onclick = close; g$("lb-prev").onclick = function () { open(idx - 1); }; g$("lb-next").onclick = function () { open(idx + 1); };
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+    addEventListener("keydown", function (e) { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") open(idx - 1); if (e.key === "ArrowRight") open(idx + 1); });
+  }
+
+  $("[data-discord]").forEach(function (a) { a.href = FX_CONFIG.discord; });
+
+  var grid = $("#pgrid")[0];
+  if (grid) {
+    var none = document.getElementById("pnone"), q = document.getElementById("q"), sort = document.getElementById("sort"), cards = $(".pcard", grid), order = cards.slice(), chips = $("#fchips .fchip"), rows = $("#ctable tr"), game = "all";
+    var prm = (location.search.match(/[?&]game=(\w+)/) || [])[1];
+    if (prm && chips.some(function (c) { return c.dataset.f === prm; })) game = prm;
+    var apply = function () {
+      var t = q.value.trim().toLowerCase(), n = 0;
+      cards.forEach(function (c) { var ok = (game === "all" || c.dataset.game === game) && (!t || c.dataset.search.indexOf(t) > -1); c.hidden = !ok; if (ok) n++; });
+      rows.forEach(function (r) { r.hidden = !(game === "all" || r.dataset.game === game); });
+      none.hidden = n > 0; chips.forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.f === game ? "true" : "false"); });
+    };
+    chips.forEach(function (c) { c.addEventListener("click", function () { game = c.dataset.f; apply(); }); });
+    q.addEventListener("input", apply);
+    sort.addEventListener("change", function () { var l = order.slice(); if (sort.value !== "featured") l.sort(function (a, b) { return (a.dataset.price - b.dataset.price) * (sort.value === "low" ? 1 : -1); }); l.forEach(function (c) { grid.insertBefore(c, none); }); });
+    document.getElementById("reset").addEventListener("click", function () { game = "all"; q.value = ""; apply(); });
+    apply();
+  }
+
+  /* ---------- marquee duplicate ---------- */
+  var ul = $(".ticker ul")[0];
+  if (ul) { ul.innerHTML += ul.innerHTML; $("li", ul).forEach(function (l, i) { if (i >= ul.children.length / 2) l.setAttribute("aria-hidden", "true"); }); }
+
+  /* ---------- orbit borders ---------- */
+  var orbits = [[".win", 0, "7s"], [".menu-shot", 0, "7s"], [".b-cta", 0, "6s"], [".cta-panel", 0, "7s"], [".summary", 0, "6s"], [".bcard:not(.b-cta)", 1, "5.5s"], [".pcard", 1, "5s"], [".perk", 1, "5s"], [".fx-panel", 1, "6s"], [".rel", 1, "5s"]];
+  orbits.forEach(function (o) { $(o[0]).forEach(function (n, i) {
+    var d = document.createElement("i"); d.className = "orbit" + (o[1] ? " hv" : ""); d.setAttribute("aria-hidden", "true");
+    d.style.setProperty("--dur", o[2]); d.style.setProperty("--dl", (-(i * 1.3 % 5)).toFixed(1) + "s"); n.appendChild(d);
+  }); });
+
+  /* ---------- reveal ---------- */
+  var groups = [".hero .eyebrow", ".hero h1", ".hero .lead", ".hero .cta-row", ".hero-stats", ".stage", ".phead > .wrap > *", ".rhero .crumbs", ".rhero h1", ".rhero .lead", ".rprice", ".rhero .cta-row", ".menu-shot", ".sec-head", ".bento > *", ".ptabs", ".pricing > *", ".fxwrap > *", ".table-wrap", ".faq > *", ".support > *", ".helps > *", ".pgrid > .pcard", ".perks > *", ".tech > *", ".related > *", ".toolbar"];
+  groups.forEach(function (sel) { $(sel).forEach(function (n, i) { if (!n.classList.contains("rv")) { n.classList.add("rv"); n.style.setProperty("--i", Math.min(i % 6, 5)); } }); });
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px", threshold: .06 });
+    $(".rv").forEach(function (n) { io.observe(n); });
+    setTimeout(function () { $(".rv:not(.in)").forEach(function (n) { if (n.getBoundingClientRect().top < innerHeight) n.classList.add("in"); }); }, 1200);
+  } else $(".rv").forEach(function (n) { n.classList.add("in"); });
+
+  /* ---------- count up ---------- */
+  $("[data-count]").forEach(function (n) {
+    var to = +n.dataset.count, done = false; if (reduce) { n.textContent = to; return; }
+    new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting && !done) { done = true; ob.disconnect(); var t0 = performance.now(); (function step(t) { var p = Math.min(1, (t - t0) / 1100); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0); } }); }).observe(n);
+  });
+
+  /* ---------- pointer effects ---------- */
+  function spotlight(root) { $(".bcard,.pcard,.perk,.help,.plan > span,.summary,.rel", root || document).forEach(function (n) { n.classList.add("spot"); }); }
+  spotlight();
+  if (fine && !reduce) {
+    document.addEventListener("pointermove", function (e) {
+      var t = e.target.closest && e.target.closest(".spot"); if (!t) return;
+      var r = t.getBoundingClientRect(); t.style.setProperty("--mx", (e.clientX - r.left) + "px"); t.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+    $(".btn-primary").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .14).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * .22).toFixed(1) + "px)"; });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
+  onScroll();
+})();
+</script>
+</body></html>
